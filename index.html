@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Board Physics - Important Objective</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff7e6;margin:0;padding:0}
+.header{background:#ff6b00;color:#fff;padding:18px;text-align:center}
+.header h1{margin:0;font-size:24px}
+.header p{margin:5px 0 0;font-size:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:12px;padding:12px 15px;border-radius:12px;box-shadow:0 2px 8px #ddd;font-weight:bold}
+.wrap{max-width:650px;margin:auto;padding:0 12px 30px}
+.card{background:#fff;padding:18px;border-radius:15px;box-shadow:0 4px 12px #ddd;margin-top:12px}
+.qno{color:#ff6b00;font-weight:bold;font-size:13px}
+.q{font-size:19px;font-weight:bold;margin:8px 0 15px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;background:#f6f6f6;border:2px solid #eee;padding:13px;border-radius:12px;margin:8px 0;font-size:16px;cursor:pointer}
+.opt:hover{background:#fff3e0}
+.opt.correct{background:#22c55e !important;color:#fff;border-color:#22c55e}
+.opt.wrong{background:#ef4444 !important;color:#fff;border-color:#ef4444}
+.explain{display:none;background:#e8f5e9;padding:12px;border-radius:10px;margin-top:10px;font-size:15px}
+.next{background:#ff6b00;color:#fff;border:none;padding:13px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px;display:none}
+.result{text-align:center;display:none}
+.result h2{font-size:26px}
+.restart{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:12px;font-size:17px;cursor:pointer}
+.year{background:#ffe0b2;color:#e65100;padding:3px 8px;border-radius:20px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>📚 Bihar Board Class 12th - Physics</h1>
+<p>Chapter 1 : वैद्युत आवेश तथा क्षेत्र | Sir ke Most Important Objective</p>
+</div>
+
+<div class="wrap">
+<div class="topbar"><span id="progress">Question 1 / 20</span><span id="score">Score: 0 ✅ | 0 ❌</span></div>
+
+<div id="quizBox" class="card">
+<div><span class="qno" id="qno">Q.1</span> <span class="year" id="year"></span></div>
+<div class="q" id="question"></div>
+<div id="options"></div>
+<div class="explain" id="explain"></div>
+<button class="next" id="nextBtn" onclick="nextQ()">Next Question ➡️</button>
+</div>
+
+<div id="resultBox" class="card result">
+<h2>🎉 Test Khatam!</h2>
+<p id="finalScore" style="font-size:20px;font-weight:bold"></p>
+<p id="msg"></p>
+<button class="restart" onclick="location.reload()">🔄 Phir Se Try Karo</button>
+</div>
+</div>
+
+<script>
+const data=[
+{q:"आवेश का विमा होता है?",y:"2020A",o:["AT","AT⁻¹","A⁻¹T","AT²"],a:0,exp:"आवेश = धारा × समय, इसलिए विमा = [AT]"},
+{q:"इलेक्ट्रॉन पर आवेश के लिए कौन सही है?",y:"2022A",o:["e = 1.602 × 10⁻¹⁶ C","e = 1.602 × 10⁻¹⁷ C","e = 1.602 × 10⁻¹⁸ C","e = 1.602 × 10⁻¹⁹ C"],a:3,exp:"इलेक्ट्रॉन पर आवेश e = 1.602 × 10⁻¹⁹ C होता है।"},
+{q:"इलेक्ट्रॉन का विशिष्ट आवेश होता है।",y:"2011A, 2025A",o:["1.8 × 10¹¹ C/kg","1.8 × 10⁻¹⁹ C/kg","1.9 × 10⁻¹⁹ C/kg","इनमें से कोई नहीं"],a:0,exp:"e/m = 1.76 ≈ 1.8 × 10¹¹ C/kg"},
+{q:"8 कूलॉम ऋण आवेश में उपस्थित इलेक्ट्रॉनों की संख्या है -",y:"2024A",o:["5 × 10¹⁹","2.5 × 10¹⁹","12.8 × 10¹⁹","1.6 × 10¹⁹"],a:0,exp:"n = q/e = 8 / 1.6×10⁻¹⁹ = 5 × 10¹⁹"},
+{q:"संबंध q = ne में निम्नलिखित में कौन n का मान संभव नहीं है?",y:"2021A",o:["4","8","4.2","100"],a:2,exp:"n हमेशा पूर्णांक (Integer) होता है, 4.2 संभव नहीं।"},
+{q:"किसी अनावेशित वस्तु पर एक कूलॉम आवेश होने के लिए उसमें निकाले गए इलेक्ट्रॉन की संख्या होगी -",y:"Important",o:["6.25 × 10¹⁸","6.25 × 10⁸","6.25 × 10²³","इनमें से कोई नहीं"],a:0,exp:"n = 1 / 1.6×10⁻¹⁹ = 6.25 × 10¹⁸"},
+{q:"दो विद्युत आवेशों के बीच लगने वाले बल को नियंत्रित करने वाले नियम को कहा जाता है -",y:"2023A",o:["एम्पीयर का नियम","ओम का नियम","फैराडे का नियम","कूलॉम नियम"],a:3,exp:"दो आवेशों के बीच बल = कूलॉम नियम"},
+{q:"1 / 4πε₀ का मान होता है -",y:"2021A",o:["9 × 10⁹ Nm²C⁻²","9 × 10⁻⁹ Nm²C⁻²","9 × 10¹² Nm²C⁻²","9 × 10⁻¹² Nm²C⁻²"],a:0,exp:"1/4πε₀ = 9 × 10⁹ Nm²C⁻² - सबसे ज्यादा पूछा जाता है!"},
+{q:"ε₀ का मात्रक है -",y:"2020A",o:["Nm⁻¹","Fm⁻¹","CV⁻¹","F.m"],a:1,exp:"ε₀ का मात्रक = फैराड / मीटर (Fm⁻¹)"},
+{q:"निर्वात में आकाश का परावैद्युतांक होता है -",y:"2015A, 2022A",o:["9 × 10⁹ mF⁻¹","1.6 × 10⁻¹⁹ C","8.85 × 10⁻¹² Fm⁻¹","8.85 × 10⁻⁹ Fm⁻¹"],a:2,exp:"ε₀ = 8.85 × 10⁻¹² Fm⁻¹"},
+{q:"पानी का परावैद्युत स्थिरांक होता है -",y:"2021A, 2026",o:["80","60","1","42.2"],a:0,exp:"पानी का εr = 80 होता है।"},
+{q:"हवा में εr का मान होता है -",y:"2021A",o:["शून्य","अनन्त","1","9 × 10⁹"],a:2,exp:"हवा / निर्वात में εr = 1"},
+{q:"वायु में दो धनावेशों के बीच परावैद्युत पदार्थ रख देने पर इनके बीच प्रतिकर्षण बल का मान -",y:"2025",o:["बढ़ जायेगा","घट जायेगा","वही रहेगा","शून्य हो जाएगा"],a:1,exp:"परावैद्युत पदार्थ रखने पर बल εr गुना घट जाता है।"},
+{q:"दो वैद्युत क्षेत्र रेखाएँ एक-दूसरे को किस कोण पर काटती है?",y:"Important",o:["90°","45°","30°","नहीं काटती है"],a:3,exp:"दो क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काटती।"},
+{q:"प्रति इकाई आवेश पर लगने वाले बल को कहते हैं -",y:"2023A",o:["विद्युत प्रवाह","विद्युत विभव","विद्युत क्षेत्र","विद्युत स्पेस"],a:2,exp:"E = F/q, प्रति इकाई आवेश पर बल = विद्युत क्षेत्र"},
+{q:"निम्नलिखित में कौन संबंध सही है?",y:"2021A",o:["E = F/q","E = qF","E = q/F","E = 1/4πε₀ × q/F"],a:0,exp:"विद्युत क्षेत्र की परिभाषा E = F/q"},
+{q:"विद्युत-क्षेत्र में एक आवेशित कण पर लगने वाला बल का मान होता है -",y:"2021A",o:["qE","q/E","E/q","√qE"],a:0,exp:"F = qE"},
+{q:"विद्युत क्षेत्र की तीव्रता का S.I. मात्रक है?",y:"2022A",o:["NC","N/C","N.C²","N/C²"],a:1,exp:"E का मात्रक = N/C = V/m"},
+{q:"बिंदु आवेश के कारण विद्युत क्षेत्र (E), दूरी (r) पर निर्भर करता है -",y:"Important",o:["E ∝ 1/r","E ∝ 1/r²","E ∝ 1/r³","E ∝ r"],a:1,exp:"बिंदु आवेश के लिए E ∝ 1/r²"},
+{q:"विद्युत फ्लक्स का S.I. मात्रक है -",y:"2021A",o:["ओम-मीटर","एम्पीयर-मीटर","वोल्ट-मीटर","(वोल्ट)(मीटर)⁻¹"],a:2,exp:"फ्लक्स ϕ = E.A, मात्रक = Volt-meter"}
+];
+let idx=0, correct=0, wrong=0, answered=false;
+function loadQ(){
+answered=false;
+document.getElementById("nextBtn").style.display="none";
+document.getElementById("explain").style.display="none";
+document.getElementById("progress").innerText="Question "+(idx+1)+" / "+data.length;
+document.getElementById("score").innerText="Score: "+correct+" ✅ | "+wrong+" ❌";
+document.getElementById("qno").innerText="Q."+(idx+1);
+document.getElementById("year").innerText="["+data[idx].y+"]";
+document.getElementById("question").innerText=data[idx].q;
+let box=document.getElementById("options"); box.innerHTML="";
+data[idx].o.forEach((opt,i)=>{
+let b=document.createElement("button");
+b.className="opt"; b.innerText="(" + ["A","B","C","D"][i] + ")  " + opt;
+b.onclick=()=>check(b,i);
+box.appendChild(b);
+});
+}
+function check(btn, i){
+if(answered) return; answered=true;
+let all=document.querySelectorAll(".opt");
+if(i===data[idx].a){ btn.classList.add("correct"); correct++; }
+else{
+btn.classList.add("wrong");
+all[data[idx].a].classList.add("correct");
+wrong++;
+}
+document.getElementById("score").innerText="Score: "+correct+" ✅ | "+wrong+" ❌";
+let ex=document.getElementById("explain");
+ex.style.display="block";
+ex.innerHTML="<b>✅ सही उत्तर: ("+["A","B","C","D"][data[idx].a]+") "+data[idx].o[data[idx].a]+"</b><br>"+data[idx].exp;
+document.getElementById("nextBtn").style.display="block";
+if(idx===data.length-1) document.getElementById("nextBtn").innerText="Result Dekho 🏆";
+}
+function nextQ(){
+if(idx < data.length-1){ idx++; loadQ(); }
+else{
+document.getElementById("quizBox").style.display="none";
+let r=document.getElementById("resultBox"); r.style.display="block";
+document.getElementById("finalScore").innerText="Tera Score: "+correct+" / "+data.length;
+let per=Math.round(correct/data.length*100);
+document.getElementById("msg").innerText = per>=80 ? "🔥 Ekdum Topper! Bihar Board me pakka full marks!" : per>=50 ? "👍 Badhiya! Thoda aur revision kar le, top karega!" : "📚 Koi baat nahi! Dobara try kar, ab yaad ho jayega!";
+}
+}
+loadQ();
+</script>
+</body>
+</html>
