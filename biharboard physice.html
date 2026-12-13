@@ -3,161 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bihar Board 2027 Model Paper - Physics Quiz</title>
+<title>Bihar Board Physics Model Paper 2027 - Aditya</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#fff7e6;margin:0}
-.header{background:#0066cc;color:#fff;padding:18px;text-align:center}
-.header h1{margin:0;font-size:23px}
-.header p{margin:5px 0 0;font-size:14px}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#fff7e6;margin:0}
+.header{background:#ff6b00;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+.header h1{margin:0;font-size:22px}.header p{margin:5px 0 0;font-size:13px}
+.menu{display:flex;gap:6px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:10px 10px 0;background:#fff7e6;white-space:nowrap}
+.menu button{flex-shrink:0;border:none;background:#fff;padding:12px 16px;border-radius:12px 12px 0 0;box-shadow:0 -2px 8px #ddd;font-weight:bold;color:#333;font-size:14px;cursor:pointer}
+.menu button.active{background:#ff6b00;color:#fff}
 .topbar{display:flex;justify-content:space-between;background:#fff;margin:12px;padding:12px 15px;border-radius:12px;box-shadow:0 2px 8px #ddd;font-weight:bold}
 .wrap{max-width:650px;margin:auto;padding:0 12px 30px}
 .card{background:#fff;padding:18px;border-radius:15px;box-shadow:0 4px 12px #ddd;margin-top:12px}
-.qno{color:#0066cc;font-weight:bold;font-size:13px}
-.q{font-size:19px;font-weight:bold;margin:8px 0 15px;line-height:1.4}
+.qno{color:#ff6b00;font-weight:bold;font-size:13px}.q{font-size:19px;font-weight:bold;margin:8px 0 15px;line-height:1.4}
 .opt{display:block;width:100%;text-align:left;background:#f6f6f6;border:2px solid #eee;padding:13px;border-radius:12px;margin:8px 0;font-size:16px;cursor:pointer}
-.opt:hover{background:#e3f0ff}
-.opt.correct{background:#22c55e !important;color:#fff;border-color:#22c55e}
-.opt.wrong{background:#ef4444 !important;color:#fff;border-color:#ef4444}
+.opt.correct{background:#22c55e !important;color:#fff;border-color:#22c55e}.opt.wrong{background:#ef4444 !important;color:#fff;border-color:#ef4444}
 .explain{display:none;background:#e8f5e9;padding:12px;border-radius:10px;margin-top:10px;font-size:15px}
-.next{background:#0066cc;color:#fff;border:none;padding:13px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px;display:none}
-.result{text-align:center;display:none}
-.restart{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:12px;font-size:17px;cursor:pointer}
+.next{background:#ff6b00;color:#fff;border:none;padding:13px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px;display:none}
+.result{text-align:center;display:none}.restart{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:12px;font-size:17px;cursor:pointer}
+.year{background:#ffe0b2;color:#e65100;padding:3px 8px;border-radius:20px;font-size:12px}
+textarea{width:100%;height:100px;padding:12px;border:2px solid #eee;border-radius:12px;font-size:16px;margin:10px 0}
+.showAns{background:#22c55e;color:#fff;border:none;padding:12px;width:100%;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="header">
-<h1>📚 Bihar Board 2027 - Physics Model Paper</h1>
-<p>Set Code 117 | Section-A Objective | 70 Q - 35 karne hai</p>
-</div>
+<div class="header"><h1>📚 Bihar Board Physics - Model Paper 2027</h1><p>Aditya Test Series | Objective + Subjective</p></div>
 <div class="wrap">
+<div class="menu">
+<button id="btn1" class="active" onclick="switchTest('model')">📝 Model Paper - Objective (70)</button>
+<button id="btn2" onclick="switchTest('subjective')">✍️ Subjective (26)</button>
+</div>
 <div class="topbar"><span id="progress">Question 1 / 70</span><span id="score">Score: 0 ✅ | 0 ❌</span></div>
-<div id="quizBox" class="card">
-<div><span class="qno" id="qno">Q.1</span></div>
-<div class="q" id="question"></div>
-<div id="options"></div>
-<div class="explain" id="explain"></div>
-<button class="next" id="nextBtn" onclick="nextQ()">Next Question ➡️</button>
-</div>
-<div id="resultBox" class="card result">
-<h2>🎉 Test Khatam!</h2>
-<p id="finalScore" style="font-size:20px;font-weight:bold"></p>
-<p id="msg"></p>
-<button class="restart" onclick="location.reload()">🔄 Phir Se Try Karo</button>
-</div>
+<div id="quizBox" class="card"><div><span class="qno" id="qno">Q.1</span> <span class="year" id="year"></span></div><div class="q" id="question"></div><div id="options"></div><textarea id="ansBox" placeholder="Yahan apna answer likh ke soch... ✍️" style="display:none"></textarea><button id="showAnsBtn" class="showAns" style="display:none" onclick="showAns()">Answer Dekho 👀</button><div class="explain" id="explain"></div><button class="next" id="nextBtn" onclick="nextQ()">Next Question ➡️</button></div>
+<div id="resultBox" class="card result"><h2>🎉 Test Khatam!</h2><p id="finalScore" style="font-size:20px;font-weight:bold"></p><p id="msg"></p><button class="restart" onclick="restartTest()">🔄 Phir Se Try Karo</button></div>
 </div>
 <script>
-const data=[
-{q:"C1 aur C2 capacitor series me V battery se jude hai. C1 ke siro ke beech vibhavantar kya hoga?",o:["C1/(C1+C2) V","C2/(C1+C2) V","(C1+C2)/C1 V","C1C2/(C1+C2) V"],a:1,exp:"Series me Q same, V1 = C2/(C1+C2) V"},
-{q:"+2q, +q aur -q ko samabahu tribhuj (side a) ke sheersho par rakha hai. System ki sthitij urja?",o:["+1/4πε0 * 2q²/a","-1/4πε0 * q²/a","-1/4πε0 * 3q²/a","Shunya"],a:1,exp:"U = 1/4πε0a [2q²-2q²-q²] = -q²/4πε0a"},
-{q:"Taar me 0.8A dhara beh rahi hai. Prati second guzarne wale electrons ki sankhya?",o:["8×10¹⁸","1.6×10¹⁹","2.5×10¹⁸","5×10¹⁸"],a:3,exp:"n = I/e = 0.8/1.6×10⁻¹⁹ = 5×10¹⁸"},
-{q:"Anant achalak samtal chadar par +σ hai. Doori doguni karne par vidyut kshetra?",o:["Aadha ho jata hai","Ek chauthai ho jata hai","Doguna ho jata hai","Aparivartit rehta hai"],a:3,exp:"Samtal chadar ke liye E = σ/2ε0, doori par nirbhar nahi"},
-{q:"Dand chumbak ki jyamitiya lambai 12cm hai. Uski chumbakiya lambai lagbhag?",o:["12 cm","6 cm","10 cm","14 cm"],a:2,exp:"Chumbakiya lambai = 0.84 × jyamitiya ≈ 10 cm"},
-{q:"Prerakatva L wali kundali me I dhara par sanchit urja?",o:["LI²","1/2 LI²","1/2 L²I","I²/2L"],a:1,exp:"U = 1/2 LI²"},
-{q:"Hawa me do aavesh par bal F1 hai. Beech me paravaidyut (K>1) rakhne par bal F2. Sahi sambandh?",o:["F2 > F1","F1 > F2","F1 = F2","F2 = 0"],a:1,exp:"Paravaidyut me bal K guna ghat jata hai, F2 = F1/K"},
-{q:"EM tarang ke vidyut kshetra ka aayam 300 V/m hai, to chumbakiya kshetra ka aayam?",o:["10⁻¹⁰ T","10⁻⁸ T","10⁻⁶ T","10⁻⁴ T"],a:2,exp:"B = E/c = 300/3×10⁸ = 10⁻⁶ T"},
-{q:"Visthapan dhara sambandhit hai?",o:["Chalak me electrons ki gati se","Samay ke saath parivarti vidyut kshetra se","Keval niyat chumbakiya kshetra se","Inme se koi nahi"],a:1,exp:"Displacement current = ε0 dΦE/dt"},
-{q:"Pratyavarti voltage ka shikhar maan 311V hai. Uska rms maan lagbhag?",o:["110 V","440 V","311 V","220 V"],a:3,exp:"Vrms = V0/√2 = 311/1.414 = 220 V"},
-{q:"Do saman chalal golon par +6μC aur -2μC hai, doori r hai. Sparsh karke phir r par rakha. Antim aur prarambhik balon ka anupat?",o:["1/2","1/4","3","1/3"],a:3,exp:"Touch ke baad dono +2μC, F∝4, pehle F∝-12, ratio 1/3"},
-{q:"Kisi chalak ka vishisht pratirodh badhta hai?",o:["Anuprasth kaat kshetrafal ghatne se","Kaat kshetrafal badhne se","Tapman badhne se","Lambai ghatne se"],a:2,exp:"Resistivity sirf material aur tapman par nirbhar karti hai"},
-{q:"Electron ko V se twarit karne par chaal u milti hai. Vibhavantar 4V karne par chaal?",o:["u/2","u","2u","4u"],a:2,exp:"v ∝ √V, V 4 guna to v 2 guna"},
-{q:"Cellon ka shreni sanyojan kab adhik upyukt hota hai?",o:["Bahya pratirodh >> Aantrik pratirodh","Bahya pratirodh << Aantrik pratirodh","Bahya = Aantrik","Inme se koi nahi"],a:0,exp:"Series me current badhane ke liye R >> r hona chahiye"},
-{q:"Char saman pratirodhak R, pehle series phir parallel me. Tulya pratirodhon ka anupat?",o:["1:4","4:1","1:16","16:1"],a:3,exp:"Series = 4R, Parallel = R/4, Ratio = 16:1"},
-{q:"Domain kis padarth se bane hote hai?",o:["Lauh chumbakiya","Anuchumbakiya","Pratichumbakiya","Inme se sabhi"],a:0,exp:"Domain ferromagnetic padarth me hote hai"},
-{q:"Galvanometer ke samantar me kam pratirodh jodkar ammeter banaya jata hai. Uski dhara mapan seema?",o:["Badhti hai","Ghatti hai","Aparivartit rehti hai","Shunya ho jati hai"],a:0,exp:"Shunt lagane se range badh jati hai"},
-{q:"Chumbakiya kshetra B ka vimiya sutra hai?",o:["[MLT⁻²A⁻¹]","[ML⁰T⁻²A⁻¹]","[MLT⁻¹A⁻¹]","[M¹T²A]"],a:1,exp:"B = F/IL, [MLT⁻²]/[A·L] = [MT⁻²A⁻¹]"},
-{q:"Vrittakar kundali me I doguna aur trijya r aadhi karne par kendra par chumbakiya kshetra?",o:["Doguna","Char guna","Aadha","Aparivartit"],a:1,exp:"B ∝ I/r, 2/(1/2) = 4 guna"},
-{q:"Nimnalikhit me se kaun si vidyut chumbakiya tarang hai?",o:["Alpha kiran","Beta kiran","Gamma kiran","Inme se sabhi"],a:2,exp:"Gamma kiran EM wave hai, alpha-beta kan hai"},
-{q:"Do saman aayam A wali kalasambaddh prakash tarange adhyaropit hoti hai. Parinami aayam √2A ho to kalantar?",o:["0","π/4","π","π/2"],a:3,exp:"R² = 2A²+2A²cosφ = 2A² => cosφ=0 => φ=π/2"},
-{q:"Snell ka niyam kis prakashiya ghatna se sambandhit hai?",o:["Vivartan","Vyatikaran","Paravartan","Apavartan"],a:3,exp:"Snell ka niyam = Apavartan ka niyam"},
-{q:"Nirvat ke sapeksh madhyam ka krantik kon 45° hai. Madhyam ka apavartanak?",o:["√2","1/√2","2","2/√2"],a:0,exp:"μ = 1/sin C = 1/sin45° = √2"},
-{q:"Prakash tarang ki aavritti 4 guna aur aayam 3 guna karne par teevrata?",o:["4 guna","3 guna","12 guna","9 guna"],a:3,exp:"Teevrata I ∝ A², A 3 guna to I 9 guna"},
-{q:"Nimnalikhit me se kiska dhruvan sambhav nahi hai?",o:["Radio tarange","Avarakt kiran","Dhvani tarange","Parabaingani kiran"],a:2,exp:"Dhvani anudairdhya tarang hai, dhruvan nahi hota"},
-{q:"Apavartanak μ wale madhyam me prakash ne jyamitiya doori d tay ki. Uski prakashik path-lambai?",o:["d/μ","μ/d","d","μd"],a:3,exp:"Optical path = μ × geometrical path"},
-{q:"Bohr model ke anusar n-th kaksha me electron ka koniya samveg?",o:["L = n h/2π","L = n² h/2π","L = nh","L = h/2πn"],a:0,exp:"Bohr: mvr = nh/2π"},
-{q:"Radioactive padarth ka kshay niytank λ=0.231 prati din hai, to ardh-aayu lagbhag?",o:["1 din","2 din","3 din","4 din"],a:2,exp:"T½ = 0.693/λ = 0.693/0.231 = 3 din"},
-{q:"Nabhikiya bal hai?",o:["Laghu parasi","Agurutviya tatha prabal","Avaidyut tatha aavesh anaashrit","Inme se sabhi"],a:3,exp:"Nuclear force short-range, strong, charge independent hai"},
-{q:"Char padarth P,Q,R,S ke nishiddh urja antaral 0, 0.7, 1.1, 6 eV hai. Kamre ke taap par kis me chalan sabse kathin hoga?",o:["P","Q","R","S"],a:3,exp:"Sabse bada gap = sabse kathin chalan, S = 6eV (insulator)"},
-{q:"Modulated signal se mool sandesh signal ko punah prapt karne ki prakriya kehlati hai?",o:["Modulation","Demodulation","Pravardhan","Ksheenan"],a:1,exp:"Demodulation = signal ko wapas nikalna"},
-{q:"Prithvi ki trijya 6400km maan kar, 125m unche antenna ki adhiktam drishti rekha doori lagbhag?",o:["20 km","30 km","40 km","80 km"],a:2,exp:"d = √(2Rh) = √(2×6400×10³×125) = 40 km"},
-{q:"Trijya R ke patle goliya kosh par Q aavesh hai. Kendra se r=R/2 par E aur V kya hoga? (k=1/4πε0)",o:["E=0, V=0","E=kQ/R², V=kQ/R","E=0, V=kQ/R","E=kQ/R², V=0"],a:2,exp:"Andar E=0, V andar har jagah kQ/R"},
-{q:"K=2 ka paravaidyut C0 wale capacitor ke aadhe kshetrafal me bhara hai, aadha hawa hai. Nayi dharita?",o:["C0","2C0","C0/2","3/2 C0"],a:3,exp:"C = C0/2 + K·C0/2 = C0/2 + C0 = 3C0/2"},
-{q:"Aaveshit kan ek hi samvibhav prishth par A se B tak chalta hai. Kaun sa kathan nishchit roop se satya hai?",o:["Vidyut sthitij urja avashya shunya hai","Vidyut sthaitik bal dwara kiya gaya karya shunya hai","Vidyut kshetra prishth ke sparshrekhiya hota hai","Inme se sabhi"],a:1,exp:"Samvibhav par V same, to W = qΔV = 0"},
-{q:"p aaghurn wala dwidhruv E kshetra ke samanantar hai, θ kon se ghumaya jata hai. Kiya gaya karya?",o:["pEcosθ","pEsinθ","pE(1-cosθ)","pE(1+cosθ)"],a:2,exp:"W = pE(cosθ1-cosθ2) = pE(1-cosθ)"},
-{q:"25V se twarit electron ki de-Broglie tarangdairdhya lagbhag?",o:["0.0245 nm","0.245 nm","2.45 nm","24.5 nm"],a:1,exp:"λ = 1.227/√V nm = 1.227/5 = 0.245 nm"},
-{q:"Hydrogen parmanu ki doosri Bohr kaksha me electron ki urja?",o:["-13.6 eV","-6.8 eV","-3.4 eV","-1.51 eV"],a:2,exp:"En = -13.6/n² = -13.6/4 = -3.4 eV"},
-{q:"X ka V-I abhilekhan mool bindu se guzarne wali seedhi rekha hai, Y ka vakra hai. Kaun sa kathan satya hai?",o:["X aur Y dono Ohm ka niyam palan karte hai","X palan karta hai, Y nahi","Y palan karta hai, X nahi","Na X na Y palan karta hai"],a:1,exp:"Seedhi rekha = Ohm ka niyam, vakra = non-ohmic"},
-{q:"Vidyut chumbakiya preran me prerit dhara ki disha batane wala tatha urja sanrakshan par aadharit niyam?",o:["Ampere ka niyam","Faraday ka niyam","Lenz ka niyam","Coulomb ka niyam"],a:2,exp:"Lenz ka niyam = disha + urja sanrakshan"},
-{q:"Chumbakiya sugrahyata (χm) ki SI ikai?",o:["Tesla","Henry","Weber","Koi ikai nahi"],a:3,exp:"Susceptibility vimahin (dimensionless) hai"},
-{q:"Prithvi ke chumbakiya vishuvat rekha par naman kon ka maan?",o:["0°","30°","45°","90°"],a:0,exp:"Vishuvat par dip = 0°, dhruv par 90°"},
-{q:"Yadi padarth ki pratirodhakta ρ aur chalakta σ hai, to?",o:["ρσ=1","ρσ=0","ρ/σ=1","σ=√ρ"],a:0,exp:"σ = 1/ρ"},
-{q:"R pratirodh wale taar ko 5 barabar bhagon me kaatkar sabhi ko samantar me joda gaya. Tulya pratirodh?",o:["5R","R/5","R/25","R/10"],a:2,exp:"Har bhag R/5, parallel me R/25"},
-{q:"Paripath me 3A dhara 2 minute tak behti hai. Cell 2160J karya karta hai, to cell ka emf?",o:["3 V","6 V","9 V","12 V"],a:1,exp:"Q=It=360C, V=W/Q=2160/360=6V"},
-{q:"Yadi photon ki tarangdairdhya λ hai, to uski urja?",o:["hλ","h/λ","hc/λ","hλ/c"],a:2,exp:"E = hc/λ"},
-{q:"Nirodhi vibhav (V0) aur aaptit vikiran ki aavritti (ν) ke beech graph ki dhal?",o:["h","e/h","h/e","he"],a:2,exp:"eV0 = hν - φ, dhal = h/e"},
-{q:"Do nabhik jinki dravyaman sankhya A saman hai parantu parmanu sankhya Z bhinn hai, kehlate hai?",o:["Samabharik","Samsthanik","Samanyutronik","Samavayavi"],a:0,exp:"A same, Z different = Isobars"},
-{q:"He-4 nabhik ke liye mp=1.0073u, mn=1.0087u, nabhik ka dravyaman 4.0015u, bandhan urja lagbhag?",o:["7.1 MeV","14.2 MeV","28.4 MeV","56.8 MeV"],a:2,exp:"Δm=0.0305u, BE=0.0305×931.5=28.4 MeV"},
-{q:"Rayleigh prakirnan me prakash ki tarangdairdhya doguni karne par prakirnit prakash ki teevrata?",o:["Mool maan ki doguni","Mool maan ki aadhi","Mool maan ka ek chauthai","Mool maan ka ek solahwan bhag"],a:3,exp:"I ∝ 1/λ⁴, λ 2 guna to I 1/16"},
-{q:"Kisi vyakti ke chashme me +2.5D shakti ka lens laga hai. Ye lens kis drishti dosh ko theek karta hai?",o:["Door drishti dosh","Nikat drishti dosh","Varnaandhata","Rataundhi"],a:0,exp:"+ lens = Hypermetropia (door drishti)"},
-{q:"Pani se bhare paatra ke tal par rakha sikka upar utha hua dikhai deta hai. Iska karan?",o:["Prakash ka apavartan","Prakash ka paravartan","Prakash ka vivartan","Prakash ka vyatikaran"],a:0,exp:"Apavartan ke karan aabhaasi gahrai kam lagti hai"},
-{q:"Young ke dwichhidra prayog me srot ki tarangdairdhya doguni karne par fringe chaudaai?",o:["Aadhi","Doguni","Char guna","Aparivartit"],a:1,exp:"β = λD/d, β ∝ λ"},
-{q:"Yadi madhyam ka dhruvan kon ip hai, to hawa ke sapeksh uska apavartanak μ hoga?",o:["μ = cos ip","μ = sin ip","μ = tan ip","μ = cosec ip"],a:2,exp:"Brewster niyam: μ = tan ip"},
-{q:"20cm aur 30cm focal doori wale do uttal lens sampark me rakhe hai. Sanyojan ki focal doori?",o:["12 cm","15 cm","50 cm","25 cm"],a:0,exp:"1/F = 1/20+1/30 = 1/12 => F=12 cm"},
-{q:"Yadi R pratirodh aur C dharita ho to RC ka matrak?",o:["Ampere","Second","Watt","Matrakheen"],a:1,exp:"RC = time constant, ikai second"},
-{q:"Jab AC srot ki aavritti badhai jati hai, to dharitiya pratighat Xc?",o:["Badhta hai","Ghatta hai","Niyat rehta hai","Pehle badhta phir ghatta hai"],a:1,exp:"Xc = 1/ωC, ω badhne par Xc ghatta hai"},
-{q:"0.8m lambi chhad 0.25T chumbakiya kshetra ke lambavat 5 m/s ki chaal se chalti hai. Prerit emf?",o:["0.5 V","4 V","2 V","1 V"],a:3,exp:"e = Blv = 0.25×0.8×5 = 1 V"},
-{q:"Vidyut chumbakiya tarange utpann hoti hai?",o:["Ek twarit aavesh dwara","Sthir veg se gatiman aaveshon dwara","Sthaitik aaveshon dwara","Sthir vaidyut o chumbakiya kshetron dwara"],a:0,exp:"Twarit aavesh EM tarang banata hai"},
-{q:"EM tarang hawa se kaanch me pravesh karti hai. Kaun si rashi nahi badalti?",o:["Chaal","Teevrata","Tarangdairdhya","Aavritti"],a:3,exp:"Madhyam badalne par frequency same rehti hai"},
-{q:"+q aur -q se bane dwidhruv ke madhya bindu par kaun sa kathan sahi hai?",o:["Vibhav aur kshetra dono shunya","Kshetra shunya, vibhav shunya nahi","Vibhav shunya, kshetra shunya nahi","Dono anant"],a:2,exp:"Madhya par V=0, E = 2kq/(d/2)² ≠ 0"},
-{q:"Chumbakiya sugrahyata rinatmak hoti hai?",o:["Keval pratichumbakiya padarth ke liye","Keval anuchumbakiya ke liye","Keval lauh chumbakiya ke liye","Anu o lauh chumbakiya ke liye"],a:0,exp:"Diamagnetic me χ < 0"},
-{q:"Shreni LCR paripath me ausat shakti vyay?",o:["P = Vrms Irms cosφ","P = Vrms Irms sinφ","P = Vrms Irms tanφ","P = Vrms² Irms cosφ"],a:0,exp:"P = Vrms Irms cosφ (power factor)"},
-{q:"Chumbakiya flux (ΦB) ka vimiya sutra?",o:["[ML²T⁻²A]","[MLT⁻²A⁻¹]","[M²L²T⁻¹A⁻¹]","[ML²T⁻²A⁻¹]"],a:3,exp:"Φ = B·A = [MT⁻²A⁻¹][L²] = [ML²T⁻²A⁻¹]"},
-{q:"Drishtkari paripath me diode ki mukhya bhoomika?",o:["Dhara ki disha niyantrit karna","Dhara ka aavardhan karna","Aavritti badhana","Shakti badhana"],a:0,exp:"Diode ek disha me hi dhara jaane deta hai"},
-{q:"Transistor ke liye β=80 hai. Yadi aadhar dhara 50μA hai, to sangrahak dhara?",o:["2 mA","4 mA","6 mA","8 mA"],a:1,exp:"IC = β·IB = 80×50μA = 4 mA"},
-{q:"Do nivesh A aur B ko AND gate me diya, uska nirgat NOT gate se guzara. Antim nirgat kiske tuly hoga?",o:["OR gate","NAND gate","NOR gate","NOT gate"],a:1,exp:"AND + NOT = NAND"},
-{q:"Binary yog (1011)₂ + (1101)₂ ka parinam?",o:["(11100)₂","(10010)₂","(10110)₂","(11000)₂"],a:3,exp:"11+13=24, 24 = (11000)₂"},
-{q:"ωm aavritti ke sandesh signal ko ωc aavritti ki vahak tarang par aaropit kar AM tarang prapt hoti hai. AM tarang ki aavritti?",o:["ωm","ωc","(ωc+ωm)/2","(ωc-ωm)/2"],a:1,exp:"AM me carrier frequency ωc hi rehti hai, sidebands ωc±ωm bante hai"},
-{q:"Boolean falan Y = AB̄ + ĀB ke liye kis sthiti me nirgat Y=1 hoga?",o:["Jab A=0, B=0","Jab A=1, B=1","Jab A aur B ke maan bhinn ho","(A) aur (B) dono"],a:2,exp:"Ye XOR gate hai, A≠B par Y=1"}
+const modelData=[
+{q:"धारिता C1 तथा C2 वाले दो संधारित्रों को V की बैटरी से श्रेणीक्रम में जोड़ा गया। C1 के सिरों के बीच विभवान्तर क्या होगा?",y:"Model Q.1",o:["C1/(C1+C2) V","C2/(C1+C2) V","(C1+C2)/C1 V","C1C2/(C1+C2) V"],a:1,exp:"श्रेणी में V1 = C2/(C1+C2) V"},
+{q:"भुजा a वाले समबाहु त्रिभुज के शीर्षों पर +2q, +q तथा -q आवेश रखे गए। निकाय की वैद्युत स्थितिज ऊर्जा क्या होगी?",y:"Model Q.2",o:["+1/4πε0 × 2q²/a","-1/4πε0 × q²/a","-1/4πε0 × 3q²/a","शून्य"],a:1,exp:"U = -1/4πε0 × q²/a"},
+{q:"एक तार में 0.8A धारा प्रवाहित हो रही है। प्रति सेकंड गुजरने वाले इलेक्ट्रॉनों की संख्या क्या होगी?",y:"Model Q.3",o:["8 × 10¹⁸","1.6 × 10¹⁹","2.5 × 10¹⁸","5 × 10¹⁸"],a:3,exp:"n = I/e = 5 × 10¹⁸"},
+{q:"एक अनन्त अचालक समतल चादर पर समान पृष्ठीय आवेश घनत्व +σ है। यदि किसी बिन्दु की चादर से दूरी दोगुनी कर दी जाए, तो वहाँ विद्युत क्षेत्र -",y:"Model Q.4",o:["आधा हो जाता है","एक चौथाई हो जाता है","दोगुना हो जाता है","अपरिवर्तित रहता है"],a:3,exp:"समतल चादर के लिए E दूरी पर निर्भर नहीं करता"},
+{q:"एक दंड चुम्बक की ज्यामितीय लम्बाई 12cm है। उसकी चुम्बकीय लम्बाई लगभग होगी -",y:"Model Q.5",o:["12 cm","6 cm","10 cm","14 cm"],a:2,exp:"चुम्बकीय लम्बाई = 0.84 × 12 ≈ 10 cm"},
+{q:"प्रेरकत्व L वाली कुण्डली में I धारा प्रवाहित होने पर संचित ऊर्जा है -",y:"Model Q.6",o:["LI²","1/2 LI²","1/2 L²I","I²/2L"],a:1,exp:"U = 1/2 LI²"},
+{q:"वायु में रखे दो आवेश एक दूसरे पर बल F1 लगाते हैं। उनके बीच परावैद्युत माध्यम (K > 1) रखने पर बल F2 हो जाता है। सही सम्बन्ध कौन-सा है?",y:"Model Q.7",o:["F2 > F1","F1 > F2","F1 = F2","F2 = 0"],a:1,exp:"F2 = F1/K"},
+{q:"यदि किसी विद्युतचुम्बकीय तरंग के विद्युत क्षेत्र का आयाम 300 V/m है, तो चुम्बकीय क्षेत्र का आयाम होगा -",y:"Model Q.8",o:["10⁻¹⁰ T","10⁻⁸ T","10⁻⁶ T","10⁻⁴ T"],a:2,exp:"B = E/c = 10⁻⁶ T"},
+{q:"विस्थापन धारा किससे सम्बन्धित है?",y:"Model Q.9",o:["केवल चालक में मुक्त इलेक्ट्रॉनों की वास्तविक गति से","समय के साथ परिवर्ती विद्युत क्षेत्र से","केवल नियत चुम्बकीय क्षेत्र से","इनमें से कोई नहीं"],a:1,exp:"बदलते विद्युत क्षेत्र से"},
+{q:"किसी प्रत्यावर्ती वोल्टेज का शिखर मान 311V है। उसका rms मान लगभग होगा -",y:"Model Q.10",o:["110 V","440 V","311 V","220 V"],a:3,exp:"Vrms = 311/√2 = 220 V"},
+{q:"दो समान चालक गोलों पर +6 μC और -2 μC आवेश है, दूरी r है। स्पर्श कराकर पुनः उसी दूरी पर रखा जाता है। अन्तिम तथा प्रारम्भिक बलों का अनुपात क्या होगा?",y:"Model Q.11",o:["1/2","1/4","3","1/3"],a:3,exp:"स्पर्श के बाद प्रत्येक पर +2 μC, अनुपात 1/3"},
+{q:"किसी चालक का विशिष्ट प्रतिरोध बढ़ता है -",y:"Model Q.12",o:["अनुप्रस्थ काट घटने से","अनुप्रस्थ काट बढ़ने से","तापमान बढ़ने से","लम्बाई घटने से"],a:2,exp:"तापमान बढ़ने से"},
+{q:"एक इलेक्ट्रॉन को विराम से V द्वारा त्वरित करने पर चाल u हो जाती है। यदि विभवान्तर 4V कर दिया जाए, तो चाल होगी -",y:"Model Q.13",o:["u/2","u","2u","4u"],a:2,exp:"v ∝ √V"},
+{q:"सेलों का श्रेणी संयोजन कब अधिक उपयुक्त होता है?",y:"Model Q.14",o:["बाह्य >> आन्तरिक","बाह्य << आन्तरिक","बाह्य = आन्तरिक","इनमें से कोई नहीं"],a:0,exp:"बाह्य >> आन्तरिक"},
+{q:"चार समान प्रतिरोधक R, पहले श्रेणी फिर समानान्तर में जोड़े जाते हैं। तुल्य प्रतिरोधों का अनुपात है -",y:"Model Q.15",o:["1 : 4","4 : 1","1 : 16","16 : 1"],a:3,exp:"4R : R/4 = 16:1"},
+{q:"डोमेन किस पदार्थ से बने होते हैं?",y:"Model Q.16",o:["लौह चुम्बकीय","अनुचुम्बकीय","प्रतिचुम्बकीय","इनमें से सभी"],a:0,exp:"लौह चुम्बकीय"},
+{q:"गैल्वेनोमीटर के समानान्तर कम प्रतिरोध जोड़कर अमीटर बनाया जाता है। इसकी धारा मापन सीमा -",y:"Model Q.17",o:["बढ़ती है","घटती है","अपरिवर्तित रहती है","शून्य हो जाती है"],a:0,exp:"बढ़ती है"},
+{q:"चुम्बकीय क्षेत्र B का विमीय सूत्र है -",y:"Model Q.18",o:["[MLT⁻²A⁻¹]","[ML⁰T⁻²A⁻¹]","[MLT⁻¹A⁻¹]","[M¹T²A]"],a:1,exp:"[ML⁰T⁻²A⁻¹]"},
+{q:"वृत्ताकार कुण्डली में धारा I दोगुनी तथा त्रिज्या r आधी कर दी जाए, तो केन्द्र पर चुम्बकीय क्षेत्र होगा -",y:"Model Q.19",o:["दोगुना","चार गुना","आधा","अपरिवर्तित"],a:1,exp:"B ∝ I/r = 4 गुना"},
+{q:"कौन-सी विद्युतचुम्बकीय तरंग है?",y:"Model Q.20",o:["अल्फा किरणें","बीटा किरणें","गामा किरणें","इनमें से सभी"],a:2,exp:"गामा किरणें"},
+{q:"दो समान आयाम A वाली कला-सम्बद्ध तरंगें अध्यारोपित होती हैं। परिणामी आयाम √2 A हो, तो कलान्तर क्या होगा?",y:"Model Q.21",o:["0","π/4","π","π/2"],a:3,exp:"π/2"},
+{q:"स्नेल का नियम किस घटना से सम्बन्धित है?",y:"Model Q.22",o:["विवर्तन","व्यतिकरण","परावर्तन","अपवर्तन"],a:3,exp:"अपवर्तन"},
+{q:"निर्वात के सापेक्ष माध्यम का क्रान्तिक कोण 45° है। माध्यम का अपवर्तनांक है -",y:"Model Q.23",o:["√2","1/√2","2","2/√2"],a:0,exp:"μ = 1/sin45° = √2"},
+{q:"प्रकाश तरंग की आवृत्ति चार गुनी तथा आयाम तीन गुना कर दिया जाए, तो तीव्रता होगी -",y:"Model Q.24",o:["4 गुनी","3 गुनी","12 गुनी","9 गुनी"],a:3,exp:"तीव्रता ∝ (आयाम)² = 9 गुनी"},
+{q:"किसका ध्रुवण सम्भव नहीं है?",y:"Model Q.25",o:["रेडियो तरंगें","अवरक्त किरणें","ध्वनि तरंगें","पराबैंगनी किरणें"],a:2,exp:"ध्वनि अनुदैर्ध्य है"},
+{q:"अपवर्तनांक 'μ' वाले माध्यम में प्रकाश द्वारा तय ज्यामितीय दूरी 'd' है। प्रकाशिक पथ-लम्बाई होगी -",y:"Model Q.26",o:["d/μ","μ/d","d","μd"],a:3,exp:"μd"},
+{q:"बोर मॉडल के अनुसार nवीं कक्षा में इलेक्ट्रॉन का कोणीय संवेग है -",y:"Model Q.27",o:["L = n h/2π","L = n² h/2π","L = nh","L = h/2πn"],a:0,exp:"L = nh/2π"},
+{q:"रेडियोधर्मी पदार्थ का क्षय नियतांक λ = 0.231 प्रतिदिन है, तो अर्द्ध-आयु लगभग होगी -",y:"Model Q.28",o:["1 दिन","2 दिन","3 दिन","4 दिन"],a:2,exp:"T = 0.693/0.231 = 3 दिन"},
+{q:"नाभिकीय बल है -",y:"Model Q.29",o:["लघु-परासी","अगुरुत्वीय तथा प्रबल","अवैद्युत तथा आवेश अनाश्रित","इनमें से सभी"],a:3,exp:"तीनों सही"},
+{q:"P, Q, R, S के निषिद्ध ऊर्जा अन्तराल 0eV, 0.7eV, 1.1eV, 6eV हैं। कमरे के ताप पर किसमें चालन सबसे कठिन होगा?",y:"Model Q.30",o:["P","Q","R","S"],a:3,exp:"S, सबसे बड़ा अन्तराल"},
+{q:"मॉडुलित सिग्नल से मूल संदेश सिग्नल को पुनः प्राप्त करने की प्रक्रिया कहलाती है -",y:"Model Q.31",o:["मॉडुलन","विमॉडुलन","प्रवर्धन","क्षीणन"],a:1,exp:"विमॉडुलन"},
+{q:"पृथ्वी की त्रिज्या 6400km मानते हुए, 125m ऊँचे एन्टीना की अधिकतम दृष्टि रेखा दूरी लगभग होगी -",y:"Model Q.32",o:["20 km","30 km","40 km","80 km"],a:2,exp:"d = √(2Rh) = 40 km"},
+{q:"त्रिज्या R के पतले गोलीय कोश पर Q आवेश समान रूप से वितरित है। केन्द्र से r = R/2 पर E तथा V क्या होगा?",y:"Model Q.33",o:["E = 0, V = 0","E = kQ/R², V = kQ/R","E = 0, V = kQ/R","E = kQ/R², V = 0"],a:2,exp:"अंदर E=0, V=kQ/R"},
+{q:"K = 2 का परावैद्युत C₀ धारिता वाले संधारित्र की प्लेटों के बीच आधे क्षेत्रफल में भरा जाता है, शेष आधा वायु है। नई धारिता क्या होगी?",y:"Model Q.34",o:["C₀","2 C₀","C₀/2","3/2 C₀"],a:3,exp:"C = 3C₀/2"},
+{q:"एक आवेशित कण एक ही समविभव पृष्ठ पर A से B तक चलता है। कौन-सा कथन निश्चित रूप से सत्य है?",y:"Model Q.35",o:["स्थितिज ऊर्जा अवश्य शून्य है","स्थैतिक बल द्वारा किया गया कार्य शून्य है","विद्युत क्षेत्र पृष्ठ के स्पर्शरेखीय होता है","इनमें से सभी"],a:1,exp:"समविभव पर कार्य शून्य"},
+{q:"द्विध्रुव आघूर्ण p वाला द्विध्रुव, प्रारम्भ में E के समानान्तर है, θ कोण से घुमाया जाता है। किया गया कार्य है -",y:"Model Q.36",o:["pEcosθ","pEsinθ","pE(1-cosθ)","pE(1+cosθ)"],a:2,exp:"W = pE(1-cosθ)"},
+{q:"25V विभवान्तर से त्वरित इलेक्ट्रॉन की डी-ब्रॉग्ली तरंगदैर्ध्य लगभग होगी -",y:"Model Q.37",o:["0.0245 nm","0.245 nm","2.45 nm","24.5 nm"],a:1,exp:"λ = 12.27/√V Å = 0.245 nm"},
+{q:"हाइड्रोजन परमाणु की दूसरी बोर कक्षा में इलेक्ट्रॉन की ऊर्जा है -",y:"Model Q.38",o:["-13.6 eV","-6.8 eV","-3.4 eV","-1.51 eV"],a:2,exp:"E = -13.6/4 = -3.4 eV"},
+{q:"X का V-I अभिलक्षण मूल बिन्दु से गुजरने वाली सीधी रेखा है, Y का वक्र है। कौन-सा कथन सत्य है?",y:"Model Q.39",o:["दोनों ओम का पालन करते हैं","X पालन करता है, Y नहीं","Y पालन करता है, X नहीं","न तो X न ही Y"],a:1,exp:"सीधी रेखा = ओम का नियम"},
+{q:"विद्युतचुम्बकीय प्रेरण में प्रेरित धारा की दिशा बताने वाला तथा ऊर्जा संरक्षण पर आधारित नियम है -",y:"Model Q.40",o:["एम्पीयर का नियम","फैराडे का नियम","लेन्ज का नियम","कूलॉम का नियम"],a:2,exp:"लेन्ज का नियम"},
+{q:"चुम्बकीय सुग्राहकता (χm) की SI इकाई है -",y:"Model Q.41",o:["टेस्ला","हेनरी","वेबर","कोई इकाई नहीं"],a:3,exp:"विमाहीन है"},
+{q:"पृथ्वी के चुम्बकीय विषुवत रेखा पर नमन कोण का मान होता है -",y:"Model Q.42",o:["0°","30°","45°","90°"],a:0,exp:"विषुवत पर 0°"},
+{q:"यदि पदार्थ की प्रतिरोधकता ρ तथा चालकता σ है, तो -",y:"Model Q.43",o:["ρσ = 1","ρσ = 0","ρ/σ = 1","σ = √ρ"],a:0,exp:"σ = 1/ρ"},
+{q:"R प्रतिरोध वाले तार को 5 बराबर भागों में काटकर सभी को समानान्तर में जोड़ा जाता है। तुल्य प्रतिरोध होगा -",y:"Model Q.44",o:["5R","R/5","R/25","R/10"],a:2,exp:"R/25"},
+{q:"परिपथ में 3A की धारा 2 मिनट तक प्रवाहित होती है। यदि सेल द्वारा 2160 J कार्य किया जाता है, तो सेल का emf है -",y:"Model Q.45",o:["3 V","6 V","9 V","12 V"],a:1,exp:"V = W/It = 6 V"},
+{q:"यदि फोटॉन की तरंगदैर्ध्य λ है, तो उसकी ऊर्जा होगी -",y:"Model Q.46",o:["hλ","h/λ","hc/λ","hλ/c"],a:2,exp:"E = hc/λ"},
+{q:"निरोधी विभव (V₀) एवं आपतित विकिरण की आवृत्ति (ν) के बीच ग्राफ की सीधी रेखा की ढाल होती है -",y:"Model Q.47",o:["h","e/h","h/e","he"],a:2,exp:"ढाल = h/e"},
+{q:"दो नाभिक जिनकी द्रव्यमान संख्या A समान हो लेकिन परमाणु संख्या Z भिन्न हो, कहलाते हैं -",y:"Model Q.48",o:["समभारिक","समस्थानिक","समन्यूट्रॉनिक","समावयवी"],a:0,exp:"समभारिक"},
+{q:"He₂⁴ नाभिक के लिए mp = 1.0073u, mn = 1.0087u, नाभिक का द्रव्यमान 4.0015u है। 1u = 931.5 MeV/c², तो बंधन ऊर्जा लगभग है -",y:"Model Q.49",o:["7.1 MeV","14.2 MeV","28.4 MeV","56.8 MeV"],a:2,exp:"28.4 MeV"},
+{q:"रेले प्रकीर्णन में यदि प्रकाश की तरंगदैर्ध्य दोगुनी कर दी जाए, तो प्रकीर्णित प्रकाश की तीव्रता होगी -",y:"Model Q.50",o:["दोगुनी","आधी","एक चौथाई","एक सोलहवाँ भाग"],a:3,exp:"I ∝ 1/λ⁴ = 1/16"},
+{q:"व्यक्ति के चश्मे में +2.5D शक्ति का लेंस लगा है। यह लेंस किस दृष्टिदोष को ठीक करता है?",y:"Model Q.51",o:["दूर दृष्टिदोष","निकट दृष्टिदोष","वर्णान्धता","रतौंधी"],a:0,exp:"+ लेंस = दूर दृष्टिदोष"},
+{q:"पानी से भरे पात्र के तल पर रखा सिक्का ऊपर उठा हुआ दिखाई देता है। इसका कारण है -",y:"Model Q.52",o:["प्रकाश का अपवर्तन","प्रकाश का परावर्तन","प्रकाश का विवर्तन","प्रकाश का व्यतिकरण"],a:0,exp:"अपवर्तन"},
+{q:"यंग के द्वि-छिद्र प्रयोग में स्रोत की तरंगदैर्ध्य दोगुनी कर दी जाए, तो फ्रिंज चौड़ाई होगी -",y:"Model Q.53",o:["आधी","दोगुनी","चार गुनी","अपरिवर्तित"],a:1,exp:"β ∝ λ"},
+{q:"यदि माध्यम का ध्रुवण कोण ip है, तो वायु के सापेक्ष उसका अपवर्तनांक μ होगा -",y:"Model Q.54",o:["μ = cos ip","μ = sin ip","μ = tan ip","μ = cosec ip"],a:2,exp:"μ = tan ip"},
+{q:"20cm तथा 30cm फोकस दूरी वाले दो उत्तल लेंस सम्पर्क में रखे गए हैं। संयोजन की फोकस दूरी क्या होगी?",y:"Model Q.55",o:["12 cm","15 cm","50 cm","25 cm"],a:0,exp:"F = 12 cm"},
+{q:"यदि R प्रतिरोध तथा C धारिता हो तो RC का मात्रक है -",y:"Model Q.56",o:["एम्पीयर","सेकंड","वाट","मात्रकहीन"],a:1,exp:"RC = समय"},
+{q:"जब प्रत्यावर्ती स्रोत की आवृत्ति बढ़ाई जाती है, तो धारितीय प्रतिघात Xc -",y:"Model Q.57",o:["बढ़ता है","घटता है","नियत रहता है","पहले बढ़ता है फिर घटता है"],a:1,exp:"Xc = 1/ωC"},
+{q:"0.8m लम्बी छड़ 0.25T चुम्बकीय क्षेत्र के लम्बवत् 5 m/s की चाल से चलती है। प्रेरित emf है -",y:"Model Q.58",o:["0.5 V","4 V","2 V","1 V"],a:3,exp:"e = Blv = 1 V"},
+{q:"विद्युतचुम्बकीय तरंगें उत्पन्न होती हैं -",y:"Model Q.59",o:["एक त्वरित आवेश द्वारा","स्थिर वेग से गतिमान आवेशों द्वारा","स्थैतिक आवेशों द्वारा","स्थिर क्षेत्रों द्वारा"],a:0,exp:"त्वरित आवेश से"},
+{q:"वैद्युतचुम्बकीय तरंग वायु से काँच में प्रवेश करती है। कौन-सी राशि नहीं बदलती है?",y:"Model Q.60",o:["चाल","तीव्रता","तरंगदैर्ध्य","आवृत्ति"],a:3,exp:"आवृत्ति नहीं बदलती"},
+{q:"+q तथा -q आवेशों द्वारा बने द्विध्रुव के मध्य बिन्दु पर कौन-सा कथन सही है?",y:"Model Q.61",o:["विभव तथा क्षेत्र दोनों शून्य हैं","क्षेत्र शून्य है, विभव शून्य नहीं है","विभव शून्य है, क्षेत्र शून्य नहीं है","दोनों अनन्त हैं"],a:2,exp:"V=0, E≠0"},
+{q:"चुम्बकीय सुग्राहकता ऋणात्मक होती है -",y:"Model Q.62",o:["केवल प्रतिचुम्बकीय पदार्थ के लिए","केवल अनुचुम्बकीय के लिए","केवल लौहचुम्बकीय के लिए","अनु + लौह के लिए"],a:0,exp:"केवल प्रतिचुम्बकीय"},
+{q:"श्रेणी LCR परिपथ में औसत शक्ति व्यय है -",y:"Model Q.63",o:["P = Vrms Irms cosφ","P = Vrms Irms sinφ","P = Vrms Irms tanφ","P = Vrms² / Irms cosφ"],a:0,exp:"P = Vrms Irms cosφ"},
+{q:"चुम्बकीय फ्लक्स (ϕB) का विमीय सूत्र है -",y:"Model Q.64",o:["[ML²T⁻²A]","[MLT⁻²A⁻¹]","[M²L²T⁻¹A⁻¹]","[ML²T⁻²A⁻¹]"],a:3,exp:"[ML²T⁻²A⁻¹]"},
+{q:"दिष्टकारी परिपथ में डायोड की मुख्य भूमिका है -",y:"Model Q.65",o:["धारा की दिशा नियंत्रित करना","धारा का आवर्धन करना","आवृत्ति बढ़ाना","शक्ति बढ़ाना"],a:0,exp:"दिशा नियंत्रित करना"},
+{q:"ट्रांजिस्टर के लिए β = 80 है। यदि आधार धारा 50 μA है, तो संग्राहक धारा क्या होगी?",y:"Model Q.66",o:["2 mA","4 mA","6 mA","8 mA"],a:1,exp:"Ic = β Ib = 4 mA"},
+{q:"दो निवेश A और B को AND गेट में दिया जाता है। AND के निर्गत को फिर NOT गेट से गुजारा जाता है। अन्तिम निर्गत किसके समतुल्य होगा?",y:"Model Q.67",o:["OR गेट","NAND गेट","NOR गेट","NOT गेट"],a:1,exp:"AND + NOT = NAND"},
+{q:"बाइनरी योग (1011)₂ + (1101)₂ का परिणाम है -",y:"Model Q.68",o:["(11100)₂","(10010)₂","(10110)₂","(11000)₂"],a:3,exp:"11+13=24 = (11000)₂"},
+{q:"ωm आवृत्ति के संदेश सिग्नल को ωc आवृत्ति की वाहक तरंग पर आरोपित कर AM तरंग प्राप्त की जाती है। AM तरंग की आवृत्ति होगी -",y:"Model Q.69",o:["ωm","ωc","(ωc+ωm)/2","(ωc-ωm)/2"],a:1,exp:"वाहक की आवृत्ति = ωc"},
+{q:"बूलियन फलन Y = AB̄ + ĀB के लिए किस स्थिति में निर्गत Y = 1 होगा?",y:"Model Q.70",o:["जब A = 0, B = 0","जब A = 1, B = 1","जब A तथा B के मान भिन्न हों","(A) तथा (B) दोनों"],a:2,exp:"यह XOR है, मान भिन्न होने पर Y=1"}
 ];
-let idx=0, correct=0, wrong=0, answered=false;
-function loadQ(){
-answered=false;
-document.getElementById("nextBtn").style.display="none";
-document.getElementById("explain").style.display="none";
+const subjData=[
+{q:"एक बिन्दु आवेश q, भुजा b वाले एक घन के एक कोने पर स्थित है। छायांकित सतह से गुजरने वाले विद्युत फ्लक्स को ज्ञात कीजिए।",ans:"घन के एक कोने पर आवेश के लिए, केवल 3 फलक फ्लक्स देते हैं। कुल फ्लक्स = q/ε₀, एक फलक से = q/(24ε₀) [छायांकित फलक के लिए]।"},
+{q:"दो धनात्मक बिन्दु आवेश 4.0 × 10⁻⁸ C तथा 1.0 × 10⁻⁸ C एक दूसरे से 30cm की दूरी पर रखे हैं। दोनों आवेशों को मिलाने वाली रेखा पर वह बिन्दु ज्ञात कीजिए, जहाँ परिणामी विद्युत क्षेत्र शून्य होगा।",ans:"माना छोटे आवेश से x दूरी पर E=0, तो k×4×10⁻⁸/(30-x)² = k×1×10⁻⁸/x² → 2/(30-x) = 1/x → x = 10cm। छोटे आवेश से 10cm पर।"},
+{q:"आवृत्ति मॉडुलन को समझाइए।",ans:"जब वाहक तरंग की आवृत्ति को संदेश सिग्नल के अनुसार बदला जाता है और आयाम स्थिर रहता है, तो उसे आवृत्ति मॉडुलन (FM) कहते हैं।"},
+{q:"एक आयाम मॉडुलित तरंग में अधिकतम एवं न्यूनतम आयाम क्रमशः 18V तथा 6V हैं। मॉडुलन सूचकांक का मान ज्ञात कीजिए।",ans:"μ = (Amax-Amin)/(Amax+Amin) = (18-6)/(18+6) = 12/24 = 0.5"},
+{q:"ट्रांजिस्टर की धारा लाभ राशियाँ α और β क्या दर्शाती हैं? उनके बीच सम्बन्ध लिखिए।",ans:"α = Ic/Ie (CB), β = Ic/Ib (CE)। सम्बन्ध: β = α/(1-α), α = β/(1+β)"},
+{q:"NAND गेट को सार्वत्रिक गेट क्यों कहा जाता है?",ans:"क्योंकि NAND गेट से ही NOT, AND, OR सभी गेट बनाए जा सकते हैं। इसलिए इसे सार्वत्रिक गेट कहते हैं।"},
+{q:"दशमलव संख्या 47 को द्विआधारी संख्या में परिवर्तित कीजिए।",ans:"47 = 32+8+4+2+1 = (101111)₂"},
+{q:"किसी नाभिक की द्रव्यमान क्षति 0.204 u है। उसकी बंधन ऊर्जा ज्ञात कीजिए। (1u = 931.5 MeV/c²)",ans:"BE = Δm × 931.5 = 0.204 × 931.5 = 190.02 MeV"},
+{q:"हाइड्रोजन परमाणु के प्रथम दो ऊर्जा-स्तरों के बीच ऊर्जा का अन्तर 10.2 eV है। किसी हाइड्रोजन-सदृश आयन में इन्हीं दो ऊर्जा-स्तरों के बीच ऊर्जा का अन्तर 40.8 eV है। आयन की परमाणु संख्या ज्ञात कीजिए।",ans:"ΔE ∝ Z², 40.8/10.2 = 4 = Z² → Z = 2 (He⁺ आयन)"},
+{q:"चित्र में दर्शाए गए बिन्दुओं P तथा Q के बीच विभवान्तर ज्ञात कीजिए।",ans:"परिपथ में किरचॉफ नियम लगाकर P-Q के बीच विभवान्तर निकालें। (चित्र के अनुसार मान रखें)"},
+{q:"संवाहन वेग क्या है? इसका व्यंजक लिखिए।",ans:"विद्युत क्षेत्र में इलेक्ट्रॉनों की औसत अपवाह गति को संवाहन वेग कहते हैं। vd = eEτ/m"},
+{q:"सूक्ष्मदर्शी की आवर्धन क्षमता किस स्थिति में अधिक होगी?",ans:"जब प्रतिबिम्ब स्पष्ट दृष्टि की न्यूनतम दूरी (25cm) पर बनता है, तब आवर्धन अधिकतम होता है।"},
+{q:"समतल ध्रुवित प्रकाश तथा अध्रुवित प्रकाश में दो अन्तर लिखिए।",ans:"1) ध्रुवित में कम्पन एक ही तल में, अध्रुवित में सभी तलों में। 2) ध्रुवित को पोलरॉइड से रोका जा सकता है, अध्रुवित को नहीं।"},
+{q:"अन्योन्य प्रेरण गुणांक को परिभाषित कीजिए तथा इसका विमीय सूत्र लिखिए।",ans:"एक कुण्डली में धारा परिवर्तन से दूसरी में प्रेरित emf / धारा परिवर्तन दर = M। विमा = [ML²T⁻²A⁻²]"},
+{q:"प्रत्यावर्ती धारा परिपथ में प्रतिबाधा क्या है? श्रेणी LCR परिपथ के लिए इसका व्यंजक लिखिए।",ans:"AC में धारा के विरोध को प्रतिबाधा कहते हैं। Z = √(R² + (XL-XC)²)"},
+{q:"उच्चायी ट्रांसफार्मर तथा अपचायी ट्रांसफार्मर में अन्तर लिखिए।",ans:"उच्चायी: Ns>Np, Vs>Vp, वोल्टेज बढ़ाता है। अपचायी: Ns<Np, Vs<Vp, वोल्टेज घटाता है।"},
+{q:"20cm फोकस दूरी वाला एक उत्तल लेंस वस्तु से दो गुना आकार का वास्तविक प्रतिबिम्ब बनाता है। लेंस से वस्तु तथा प्रतिबिम्ब की दूरियाँ ज्ञात कीजिए।",ans:"m = -2 = v/u → v = -2u, 1/v - 1/u = 1/f से u = -30cm, v = 60cm"},
+{q:"कला-सम्बद्ध प्रकाश स्रोत क्या होते हैं?",ans:"जिन स्रोतों से निकलने वाली तरंगों की आवृत्ति समान हो और उनके बीच कलान्तर स्थिर रहे, उन्हें कला-सम्बद्ध स्रोत कहते हैं।"},
+{q:"किसी धातु का कार्य फलन 3.0 eV है। यदि 2.0 eV ऊर्जा वाले दो फोटॉन धातु की सतह पर एक साथ आपतित होते हैं, तो क्या फोटो-इलेक्ट्रॉन उत्सर्जित होंगे? कारण सहित स्पष्ट कीजिए।",ans:"नहीं, क्योंकि एक इलेक्ट्रॉन एक ही फोटॉन से ऊर्जा लेता है। 2eV < 3eV, इसलिए उत्सर्जन नहीं होगा। दो फोटॉन की ऊर्जा जुड़ती नहीं।"},
+{q:"एक कुण्डली से सम्बद्ध चुम्बकीय फ्लक्स Φ₁ से Φ₂ तक Δt समय में समान दर से परिवर्तित होता है। यदि कुण्डली का प्रतिरोध R है, तो कुण्डली में प्रेरित धारा का मान ज्ञात कीजिए।",ans:"e = (Φ₂-Φ₁)/Δt, I = e/R = (Φ₂-Φ₁)/(RΔt)"},
+{q:"ट्रांसफार्मर की बनावट, क्रिया तथा उपयोगों को समझाइए। (Long - 5 Marks)",ans:"बनावट: दो कुण्डलियाँ (प्राथमिक, द्वितीयक) लोहे की क्रोड पर। क्रिया: अन्योन्य प्रेरण पर। Vs/Vp = Ns/Np। उपयोग: वोल्टेज बढ़ाने-घटाने, पावर ट्रांसमिशन में।"},
+{q:"वर्ण-विक्षेपण क्षमता क्या है? दो पतले प्रिज्म द्वारा वर्ण-विक्षेपण रहित विचलन प्राप्त करने के लिए आवश्यक शर्तों को निकालिए। (Long)",ans:"विक्षेपण क्षमता ω = (μv-μr)/(μy-1)। शर्त: A₁ω₁ = A₂ω₂ और प्रिज्म उल्टे रखे हों, ताकि वर्ण-विक्षेपण शून्य पर विचलन रहे।"},
+{q:"गाउस का प्रमेय लिखिए। इसकी सहायता से समान रूप से आवेशित पतले गोलीय कोश के कारण कोश के बाहर तथा भीतर विद्युत क्षेत्र के व्यंजक प्राप्त कीजिए। (Long)",ans:"∮E·dS = q/ε₀। बाहर: E = kQ/r², अंदर: E = 0। ग्राफ: अंदर 0, सतह पर अधिकतम, फिर 1/r² से घटता है।"},
+{q:"तरंग सिद्धान्त के आधार पर प्रकाश के परावर्तन नियमों को स्थापित कीजिए। (Long)",ans:"हाइगेन्स सिद्धान्त से: आपतन कोण = परावर्तन कोण, आपतित किरण, परावर्तित किरण और अभिलम्ब एक ही तल में होते हैं।"},
+{q:"एक ट्रांजिस्टर को दोलित्र के रूप में क्रिया का सचित्र वर्णन कीजिए। (Long)",ans:"ट्रांजिस्टर + टैंक परिपथ (L-C) + पुनर्निवेश (Feedback) से दोलन पैदा होता है। बार्कहाउसेन शर्त: Aβ = 1।"},
+{q:"चुम्बकीय द्विध्रुव आघूर्ण क्या है? एकसमान चुम्बकीय क्षेत्र में स्थित चुम्बकीय द्विध्रुव पर लगने वाले बल के आघूर्ण का सूत्र व्युत्पन्न कीजिए। (Long)",ans:"M = m × 2l। बलयुग्म τ = MB sinθ = M × B।"}
+];
+let current='model', idx=0, correct=0, wrong=0, answered=false;
+function getData(){return current=='model'?modelData:subjData;}
+function switchTest(t){current=t; idx=0; correct=0; wrong=0;
+document.getElementById('btn1').classList.toggle('active',t=='model');
+document.getElementById('btn2').classList.toggle('active',t=='subjective');
+document.getElementById('resultBox').style.display='none';
+document.getElementById('quizBox').style.display='block';
+loadQ();}
+function loadQ(){let data=getData();answered=false;
+document.getElementById("nextBtn").style.display="none";document.getElementById("explain").style.display="none";
 document.getElementById("progress").innerText="Question "+(idx+1)+" / "+data.length;
-document.getElementById("score").innerText="Score: "+correct+" ✅ | "+wrong+" ❌";
-document.getElementById("qno").innerText="Q."+(idx+1);
-document.getElementById("question").innerText=data[idx].q;
-let box=document.getElementById("options"); box.innerHTML="";
-data[idx].o.forEach((opt,i)=>{
-let b=document.createElement("button");
-b.className="opt"; b.innerText="(" + ["A","B","C","D"][i] + ")  " + opt;
-b.onclick=()=>check(b,i);
-box.appendChild(b);
-});
-}
-function check(btn, i){
-if(answered) return; answered=true;
-let all=document.querySelectorAll(".opt");
-if(i===data[idx].a){ btn.classList.add("correct"); correct++; }
-else{ btn.classList.add("wrong"); all[data[idx].a].classList.add("correct"); wrong++; }
-document.getElementById("score").innerText="Score: "+correct+" ✅ | "+wrong+" ❌";
-let ex=document.getElementById("explain");
-ex.style.display="block";
-ex.innerHTML="<b>✅ Sahi Uttar: ("+["A","B","C","D"][data[idx].a]+") "+data[idx].o[data[idx].a]+"</b><br>"+data[idx].exp;
-document.getElementById("nextBtn").style.display="block";
-if(idx===data.length-1) document.getElementById("nextBtn").innerText="Result Dekho 🏆";
-}
-function nextQ(){
-if(idx < data.length-1){ idx++; loadQ(); }
-else{
-document.getElementById("quizBox").style.display="none";
-let r=document.getElementById("resultBox"); r.style.display="block";
-document.getElementById("finalScore").innerText="Tera Score: "+correct+" / "+data.length;
-let per=Math.round(correct/data.length*100);
-document.getElementById("msg").innerText = per>=80 ? "🔥 Ekdum Topper! Board me pakka full marks!" : per>=50 ? "👍 Badhiya! Thoda aur revision kar le!" : "📚 Koi baat nahi! Dobara try kar, ab yaad ho jayega!";
-}
-}
+if(current=='model'){document.getElementById("score").innerText="Score: "+correct+" ✅ | "+wrong+" ❌";document.getElementById("ansBox").style.display="none";document.getElementById("showAnsBtn").style.display="none";}
+else{document.getElementById("score").innerText="Subjective - Answer likh ke soch";document.getElementById("ansBox").style.display="block";document.getElementById("ansBox").value="";document.getElementById("showAnsBtn").style.display="block";document.getElementById("showAnsBtn").innerText="Answer Dekho 👀";}
+document.getElementById("qno").innerText="Q."+(idx+1);document.getElementById("year").innerText=current=='model'?"["+data[idx].y+"]":"[Subjective]";document.getElementById("question").innerText=data[idx].q;
+let box=document.getElementById("options");box.innerHTML="";
+if(current=='model'){data[idx].o.forEach((opt,i)=>{let b=document.createElement("button");b.className="opt";b.innerText="("+["A","B","C","D"][i]+")  "+opt;b.onclick=()=>check(b,i);box.appendChild(b);});}}
+function showAns(){let data=getData();let ex=document.getElementById("explain");ex.style.display="block";ex.innerHTML="<b>✅ Model Answer:</b><br>"+data[idx].ans;document.getElementById("nextBtn").style.display="block";document.getElementById("nextBtn").innerText=idx==data.length-1?"Result Dekho 🏆":"Next Question ➡️";}
+function check(btn,i){if(answered) return;answered=true;let data=getData();let all=document.querySelectorAll(".opt");if(i===data[idx].a){btn.classList.add("correct");correct++;}else{btn.classList.add("wrong");all[data[idx].a].classList.add("correct");wrong++;}document.getElementById("score").innerText="Score: "+correct+" ✅ | "+wrong+" ❌";let ex=document.getElementById("explain");ex.style.display="block";ex.innerHTML="<b>✅ सही उत्तर: ("+["A","B","C","D"][data[idx].a]+") "+data[idx].o[data[idx].a]+"</b><br>"+data[idx].exp;document.getElementById("nextBtn").style.display="block";if(idx===data.length-1) document.getElementById("nextBtn").innerText="Result Dekho 🏆";}
+function nextQ(){let data=getData();if(idx<data.length-1){idx++;loadQ();}else{document.getElementById("quizBox").style.display="none";let r=document.getElementById("resultBox");r.style.display="block";if(current=='model'){document.getElementById("finalScore").innerText="Tera Score: "+correct+" / "+data.length;let per=Math.round(correct/data.length*100);document.getElementById("msg").innerText=per>=80?"🔥 Ekdum Topper!":"👍 Badhiya! Thoda aur revision kar le!";}else{document.getElementById("finalScore").innerText="Subjective Khatam! ✍️";document.getElementById("msg").innerText="Saare 26 question dekh liye! Ab likh ke practice kar le!";}}}
+function restartTest(){switchTest(current);}
 loadQ();
 </script>
 </body>
